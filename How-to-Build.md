@@ -53,8 +53,13 @@ ___
 
 Phew, enough description.  Back to building...
 
-We need to download the open source MQTT software called Mosquitto to our Raspberry Pi.
+We need to download the open source MQTT broker software called Mosquitto to our Raspberry Pi.  To do this, head back to our friend the terminal and type the following command:
 
+`sudo apt-get install mosquitto`
+
+So far, we've only downloaded the broker to our Raspberry Pi.  This is great, but we'd like to easily test the MQTT system once we get it up in running.  For this, the Pi also needs the ability to be a client, not just a broker.  The follow command downloads the necessary MQTT client software.  It will be more clear why this is necessary later.
+
+`sudo apt-get install mosquitto-clients ` 
 
 ## Step 3 | Raspberry Pi as Wifi Hotspot
 
