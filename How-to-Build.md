@@ -1,6 +1,6 @@
 # Build Steps Overview
 
-1. [Get your Raspberry Pi up and running](https://github.com/cbrum11/automated-hydroponics/wiki/_new#step-1--updating-raspberry-pi-and-installing-the-operating-system)
+1. [Get your Raspberry Pi up and running](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-1--getting-the-raspberry-pi-up-and-running)
 2. Create and test an MQTT server on the Raspberry Pi (Mosquitto)
 3. Get the Raspberry Pi to act as a Wifi Hotspot
 4. Build and test Water level Monitoring system
