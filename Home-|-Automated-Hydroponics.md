@@ -8,7 +8,7 @@ The system has been completed and works well.  Complete documentation is in prog
 
 Three seperate Wemos/ESP8266 micro-controllers are responsible for the following:
 
-1. CO2 Measurement and Control
+1. [[CO2 Measurement and Control | CO2 System]]
 2. PH/EC Measurement and Control (Dosing Pumps)
 3. Sump Tank Water Level (Broken-Finger Switches)
 
