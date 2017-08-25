@@ -26,6 +26,14 @@ Once you're up and cooking with Raspbian installed, you'll want to be able to do
 
 **Note:** _If you have any trouble getting your Raspberry Pi up and running, [THIS TUTORIAL](http://lifehacker.com/the-always-up-to-date-guide-to-setting-up-your-raspberr-1781419054) is also an excellent step by step walk-through of the process._
 
+Finally, it's always a good idea to make sure the rest of the software on the Raspberry Pi is up to date.  If you've never used Linux or a Raspberry Pi before, this might be a little confusing.  Most of the features of your Raspberry Pi are accessible via command line prompts (as opposed to icons and programs like a Windows or Mac system).  If you do not know how to use command line prompts visit [THIS PAGE](https://www.raspberrypi.org/documentation/usage/terminal/) for help.
+
+Once you're clear on how to use the terminal, simply type the below command to update your Raspberry pi.
+
+`sudo apt-get update`
+
+Nice job.  Onward to Step 2!
+
 ## Step 2 | Creating and Testing an MQTT Server
 
 So, most people have never heard of MQTT, but today's your lucky day, because it will change your life.  Basically, MQTT is a lightweight messaging protocol that allows all sorts of wireless devices to communicate effectively.  It's easy to learn and has available libraries for all the popular languages.  What's not to love?
@@ -44,6 +52,8 @@ _Just like the micro-controllers, the black box could then send commands out on 
 ___
 
 Phew, enough description.  Back to building...
+
+We need to download the open source MQTT software called Mosquitto to our Raspberry Pi.
 
 
 ## Step 3 | Raspberry Pi as Wifi Hotspot
