@@ -1,11 +1,15 @@
-An effort towards an automated hydroponic system.
+## An Effort Towards an Automated Hydroponic System
+
+This page functions as a general overview of the system.  It should be used for general information and navigation purposes.  Visit the [[ How To Build | How To Build]] page for step by step instructions on how to implement the system.
+___
+## General Overview
 
 This system was created for a senior project in mechanical engineering.  Three seperate Wemos (ESP8266) micro-controllers communicate via MQTT to a Mosquitto broker running on a Raspberry Pi.  Node-Red is used on the Pi to create a quick/efficient wireless user interface.
 
 The system can really be viewed as 3 separate projects.
 
-1. A way to measure and supplement CO2
-2. A way to measure EC and PH and supplement both
+1. A way to measure and dose CO2
+2. A way to measure EC and PH and dose both
 3. A way to monitor the water level of a sump tank
 
 The control portion of the system has been completed and works well.  Documentation is in progress and all improvements are welcome.
