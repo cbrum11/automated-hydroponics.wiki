@@ -57,7 +57,7 @@ We need to download the open source MQTT broker software called Mosquitto to our
 
 `sudo apt-get install mosquitto`
 
-So far, we've only downloaded the broker to our Raspberry Pi.  This is great, but we'd like to easily test the MQTT system once we get it up in running.  For this, the Pi also needs the ability to be a client, not just a broker.  The follow command downloads the necessary MQTT client software.  It will be more clear why this is necessary later.
+So far, we've only downloaded the broker to our Raspberry Pi.  This is great, but we'd like to easily test the MQTT system once we get it up in running.  For this, the Pi also needs the ability to be a client, not just a broker.  The following command downloads the necessary MQTT client software.  It will be more clear why this is necessary later.
 
 `sudo apt-get install mosquitto-clients ` 
 
