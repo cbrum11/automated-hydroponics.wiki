@@ -43,7 +43,7 @@ _Now imagine, instead, if those micro-controllers simply transmitted data to cer
 _Just like the micro-controllers, the black box could then send commands out on specific "topics."  Maybe these topics would be named "controller1" or "controller2".  Each micro-controller could then simply subscribe to the topic with their name. All the processing gets completed at a uniform location and in a uniform way.  The multitude of micro-controllers don't care what the other micro-controllers are doing or reporting, they only care what the black box reports to their subscribed topic.  The black box, in this case, will be a Raspberry Pi (the MQTT broker).  Admittedly, in this project, we will not be using the full power of the MQTT protocol; we won't be requiring one micro-controller to act based on the status of another micro-controller.  Instead, we'll simply use MQTT to send the data to a central location and then report it visually.  I just wanted to take a second to describe the real power of MQTT with the hopes that it might encourage someone to try a more challenging application._
 ___
 
-Phew, enough description.  Back to buildig...
+Phew, enough description.  Back to building...
 
 
 ## Step 3 | Raspberry Pi as Wifi Hotspot
