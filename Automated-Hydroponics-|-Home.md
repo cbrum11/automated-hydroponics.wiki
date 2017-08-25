@@ -6,11 +6,13 @@ The system has been completed and works well.  Complete documentation is in prog
 
 ## Hardware Requirements and Responsibilities
 
-The three seperate Wemos/ESP8266 are responsible for the following:
+Three seperate Wemos/ESP8266 micro-controllers are responsible for the following:
 
 1. CO2 Measurement and Control
 2. PH/EC Measurement and Control (Dosing Pumps)
 3. Sump Tank Water Level (Broken-Finger Switches)
+
+Additional items required for each subsystem are described below.
 
 ### CO2 Measurment and Control
 
