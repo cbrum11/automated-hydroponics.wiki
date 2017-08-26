@@ -119,10 +119,34 @@ I'll assume, at this point, you've created a three switch water level device tha
 
 Now, before we start diving into the schematic and wiring all your switches, we want to upload our water level control code to the Wemos.  We do this before we create the circuit because it's possible to run into issues flashing the Wemos if certain pins are grounded.  Once again, just trust me on this, it'll save you a few hours of troubleshooting when your Wemos locks up (never happened to me, swears).
 
-First [download the Arduino IDE](https://www.arduino.cc/en/Main/Software).  If you don't know what Arduino is or why it's the greatest thing since sliced bread, read [THIS](https://www.arduino.cc/en/Guide/Introduction) and get acquainted.  The code provided in this GitHub is not just dependent on the Arduino language, but also on the ability of the Arduino IDE to recognize the Wemos.  Thus we need to [do a few more things](http://www.instructables.com/id/Programming-the-WeMos-Using-Arduino-SoftwareIDE/).
+First [download the Arduino IDE](https://www.arduino.cc/en/Main/Software).  If you don't know what Arduino is or why it's the greatest thing since sliced bread, read [THIS](https://www.arduino.cc/en/Guide/Introduction) and get acquainted.  After completing that, it's important to note that the code provided with this project is not just dependent on the Arduino language, but also on the ability of the Arduino IDE to recognize the Wemos.  Thus we need to [do a few more things](http://www.instructables.com/id/Programming-the-WeMos-Using-Arduino-SoftwareIDE/).
 
-Once you understand how to upload new sketches to your Wemos and verify your Wemos is working properly, it's time to upload the "[Water_Level_Monitoring.ino](https://github.com/cbrum11/automated-hydroponics)" code to the Wemos.  Simply download the file, open it in the Arduino IDE, and upload the sketch.  Once you finish that, we finally get to build the circuit.
+Once you complete the above tasks, understand how to upload new sketches to your Wemos, and verify your Wemos is working properly, it's time to upload the "[Water_Level_Monitoring.ino](https://github.com/cbrum11/automated-hydroponics)" code to the Wemos.  Simply download the file, open it in the Arduino IDE, and upload the sketch.  Once you finish that, we finally get to build the circuit.
 
-When building the circuit, in addition to the Wemos and switches, you will also need a [BUZZER](https://www.adafruit.com/product/1536?gclid=EAIaIQobChMIxf60vc711QIVBbjACh1FBAVhEAQYASABEgJP8fD_BwE) to function as an audible alarm and a [TRI-COLOR LED](https://www.adafruit.com/product/159?gclid=EAIaIQobChMIuOiEzc_11QIVQhppCh1ctgpCEAQYASABEgJ99PD_BwE) to function as a visual alarm.  The below schematic should assist you in wiring everything up.  If you are new electronics or have trouble understanding schematics, feel free to contact me through creating an [ISSUE](https://github.com/cbrum11/automated-hydroponics/issues).  I'd be happy to help.
+**NOTE:**  _You need to change 3 variables in the code to match your current network environment.  The NETWORK SSID NAME, the NETWORK PASSWORD, and the MQTT SERVER IP ADDRESS.  These should match the decisions you made earlier when setting up your Raspberry Pi as a wireless access point._
+
+When building the circuit, in addition to the Wemos and switches, you will also need a [BUZZER](https://www.adafruit.com/product/1536?gclid=EAIaIQobChMIxf60vc711QIVBbjACh1FBAVhEAQYASABEgJP8fD_BwE) to function as an audible alarm and a [TRI-COLOR LED](https://www.adafruit.com/product/159?gclid=EAIaIQobChMIuOiEzc_11QIVQhppCh1ctgpCEAQYASABEgJ99PD_BwE) to function as a visual alarm.  The below schematic should assist you in wiring everything up.  If you are new to electronics or have trouble understanding schematics, feel free to contact me through creating an [ISSUE](https://github.com/cbrum11/automated-hydroponics/issues).  I'd be happy to help.
 
 ![Water Level Schematic](https://raw.githubusercontent.com/cbrum11/automated-hydroponics/4c0c1e45371607655dce4b3190230d195d0a4e2d/IMG/Schematics/Water%20Level%20Monitoring%20Sch.png)
+
+## Testing The Water Level System
+
+You haven't forgotten about our old friend the Raspberry Pi have you?  Good, because now she's back in the game.  Before the water level system can work properly, you need to check two things; that your Raspberry Pi is still acting as a Wifi Hotspot, and that the Mosquitto broker is still running.
+
+The status of the Pi network should be easily observed through simply looking for the network with your phone or laptop.  To see if an instance of the Mosquitto broker is running, simply type:
+
+`sudo /etc/init.d/mosquitto start`
+
+If the broker was already running it will give you an error.  If it wasn't running, it will start a new instance.
+
+Now in a new terminal window type the command:
+
+`mosquitto_sub -h YOUR_NETWORK_IP -t "sensor/waterlevel/status"`
+
+Now, if you've done everything correct, _**this is the moment of the truth**_.  You should be able to open and close the broken finger switches on your water level device and see that data transmitted wirelessly to your Raspberry Pi terminal window.  Depending on which switch you're operating, you should see "**LOW**", "**MEDIUM**", or "**HIGH -- OVERFLOWING!!!**".  
+
+You can also subscribe to a "sensor/waterlevel/value" topic.  This topic is meant to report the amount of gallons remaining in the tank.  Obviously, this will be specific to your system.  If you'd like to use this feature, you will need to do the math based on how big your tank is and where you placed your switches.
+
+If you made it this far, pat yourself on the back.  But let's be honest, the terminal window is a pretty lame place to visualize data.  We need a cool graphics interface and the ability to do fun things with that data.  That's where Step 5 comes in!
+
+## Step 5 | Use Node-Red to Build Visual Gauges
