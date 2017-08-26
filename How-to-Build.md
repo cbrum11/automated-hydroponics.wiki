@@ -2,7 +2,7 @@
 
 1. [Get your Raspberry Pi up and running](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-1--getting-the-raspberry-pi-up-and-running)
 2. [Create and test an MQTT server on the Raspberry Pi (Mosquitto)](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-2--creating-and-testing-an-mqtt-server)
-3. Get the Raspberry Pi to act as a Wifi Hotspot
+3. [Get the Raspberry Pi to act as a Wifi Hotspot](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build/_edit#step-3--raspberry-pi-as-wifi-hotspot)
 4. Build and test Water level Monitoring system
 5. Use Node-Red to build visual gauges
 6. Build and test CO2 system
@@ -10,7 +10,7 @@
 8. Build and test EC/PH system
 9. Use Node-Red to add more visual gauges
 
-# Build Step Walk-Through
+# Don't Worry, You Got This...
 
 ## Step 1 | Getting the Raspberry Pi Up and Running
 
@@ -32,23 +32,25 @@ Once you're clear on how to use the terminal, simply type the below command to u
 
 `sudo apt-get update`
 
-Nice job.  Onward to Step 2!
+Nice job.  Your Pi should be up to date.  Onward to Step 2!
 
 ## Step 2 | Creating and Testing an MQTT Server
 
 So, most people have never heard of MQTT, but today's your lucky day, because it will change your life.  Basically, MQTT is a lightweight messaging protocol that allows all sorts of wireless devices to communicate effectively.  It's easy to learn and has available libraries for all the popular languages.  What's not to love?
 
-Our Raspberry Pi is going to function as an MQTT broker.   
+Your Raspberry Pi is going to function as an _**MQTT BROKER**_.   
 
 > An MQTT broker is primarily responsible for receiving all messages, filtering them, deciding "who" is interested in them, and then sending the messages to all subscribed clients. [SOURCE](http://www.hivemq.com/blog/mqtt-essentials-part-3-client-broker-connection-establishment)
 
-To get more specific to our project, the Raspberry Pi, as an MQTT broker, is going to wirelessly receive the readings from the CO2 sensor, the water level sensors, the PH sensor, and the EC sensor.  Through a little black magic, it will then report these readings to a digital interface so we can read them.
+To focus on this project, the Raspberry Pi (as an MQTT broker) is going to wirelessly receive the readings from the CO2 sensor, the water level sensors, the PH sensor, and the EC sensor.  Through a little black magic, it will then report these readings to a digital interface so we can read them.
 ___
-**Note:** _So far, MQTT probably doesn't sound that impressive.  The real power of MQTT, however, is in its simplicity and interoperability.  Imagine you have a system with multiple micro-controllers that all record data, store data, and complete tasks in different ways.  Now imagine that the appropriate response of each micro-controllers **depends on the current status of the other micro-controllers.** This quickly becomes a nightmare because each micro-controller must be listening to multiple other micro-controllers and, likely at the same time, sending data to multiple other micro-controllers.  Complexity increases exponentially._
+**Note:** _So far, MQTT probably doesn't sound that impressive.  The real power of MQTT, however, is in its simplicity and interoperability.  Imagine you have a system with multiple micro-controllers that all record data, store data, and complete tasks in different ways.  Now imagine that the appropriate response of each micro-controller **depends on the current status of the other micro-controllers.** This quickly becomes a nightmare because each micro-controller must listen to multiple other micro-controllers and (likely at the same time) send data to multiple other micro-controllers.  Complexity within the code increases exponentially._
 
-_Now imagine, instead, if those micro-controllers simply transmitted data to certain "topics."  Maybe a "temperature" topic or a "pressure" topic.  Even further, imagine that there was a magic black box that could "subscribe" to these topics.  That magic black box could then receive any and all data of interest, process it however was desired, and send commands based on the results._
+_Now imagine, instead, if those micro-controllers simply transmit their data to certain "topics."  Maybe a "temperature" topic, or a "pressure" topic (or a "unicorn" topic).  Even further, what if there was a magic raspberry colored box that could "subscribe" to these topics.  That magic box could then receive any and all data of interest, process it however was desired, and send commands based on the results._
 
-_Just like the micro-controllers, the black box could then send commands out on specific "topics."  Maybe these topics would be named "controller1" or "controller2".  Each micro-controller could then simply subscribe to the topic with their name. All the processing gets completed at a uniform location and in a uniform way.  The multitude of micro-controllers don't care what the other micro-controllers are doing or reporting, they only care what the black box reports to their subscribed topic.  The black box, in this case, will be a Raspberry Pi (the MQTT broker).  Admittedly, in this project, we will not be using the full power of the MQTT protocol; we won't be requiring one micro-controller to act based on the status of another micro-controller.  Instead, we'll simply use MQTT to send the data to a central location and then report it visually.  I just wanted to take a second to describe the real power of MQTT with the hopes that it might encourage someone to try a more challenging application._
+_Just like the micro-controllers, the magic box would send the commands to specific "topics."  Maybe these special topics would be named "controller1" or "controller2".  Each micro-controller "client" could then simply "subscribe" to the topic with their name. All the processing gets completed at a uniform location and in a uniform way.  The chatty micro-controllers don't care what the other micro-controllers are doing anymore, they only care what the magic box publishes on their subscribed topic._  
+
+_The magic box, in this case, is obviously the Raspberry Pi (the **MQTT broker**).  Admittedly, in this project, we will not be using the full power of the MQTT protocol; _**we won't be requiring one micro-controller to act based on the status of another micro-controller.**_  Instead, we'll simply use MQTT to send the data to a central location and then report it visually.  This was a long aside, but I wanted to communicate the real power of MQTT so that hopefully you will be encouraged to use it in more challenging applications._
 ___
 
 Phew, enough description.  Back to building...
@@ -57,11 +59,55 @@ We need to download the open source MQTT broker software called Mosquitto to our
 
 `sudo apt-get install mosquitto`
 
-So far, we've only downloaded the broker to our Raspberry Pi.  This is great, but we'd like to easily test the MQTT system once we get it up in running.  For this, the Pi also needs the ability to be a client, not just a broker.  The following command downloads the necessary MQTT client software.  It will be more clear why this is necessary later.
+So far, we've only downloaded the broker to our Raspberry Pi.  This is great, but we'd like to easily test the MQTT system once we get it up in running.  For this, the Pi also needs the ability to be an MQTT client, not just a broker (This will make more sense later).  The following command downloads the necessary MQTT client software.
 
-`sudo apt-get install mosquitto-clients ` 
+`sudo apt-get install mosquitto-clients`
+
+Wonderful!  What you probably didn't realize is as soon as your first command finished (downloading the Mosquitto broker), it also started an instance of that broker on your Raspberry Pi.  In other words, your Pi should currently be acting as an MQTT broker. In order to test this, open **TWO DIFFERENT** terminal windows.  You can think of each of these terminal windows as a publisher and a subscriber.  The publisher yells and the subscriber listens. 
+
+In one of the terminal windows enter the following command to create the subscriber and begin listening:
+
+`mosquitto_sub -h localhost -t "sensor/unicors"`
+
+**Here's a breakdown of what this code just did...**
+
+`mosquitto_sub` --> creates a MQTT client that wants to subscribe to a topic
+ 
+`-h localhost` --> signifies where we want to look for the topic (this will usually be an IP address).  In our case, (because this is just a test run) we are running the broker and the client on the same machine.  localhost is therefore used in place of an IP address.
+
+`-t "sensor/unicors"` --> signifies the topic we have just subscribed to is "unicorns" and it's categorized under "sensors"
+
+_**BOOM.**_  You've now created a client that is listening for anything that publishes to the topic "unicorns".  (This publisher will obviously be a sensor that yells out when it sees a unicorn)
+
+**Now in your OTHER blank terminal window, enter the following command to create the publisher and publish a message:**
+
+`mosquitto_pub -h localhost -t "sensor/temperature" -m 22.`
+
+`mosquitto_pub` --> Creates a publisher client
+
+`-h localhost` --> As mentioned earlier, signifies where we want to broadcast the message (this will usually be an IP address).  In our case, (because this is just a test run) we are running the broker and the client on the same machine.  localhost is therefore used in place of an IP address.
+
+`-t "sensor/temperature"` --> signifies the topic we have just published to is "unicorns" and it's categorized under "sensors"
+
+`-m '1 Rhino, 0 Unicorns'` --> publishes the message that the sensor has only seen 1 Rhino and 0 Unicorns (tough day).
+
+The whole point here is that as soon as you enter the publisher command and press enter, you should see the message text pop up on the **SUBSCRIBER** terminal window.  If this happens, congratulations!  You've just created your first MQTT broker, subscriber, publisher system.  Now it's time to do something a bit cooler than just talk between terminal windows on the same machine.  On to Step 3...
+
+**Note:**  _MQTT has many more options you can choose when subscribing or publishing messages.  You can also set up a unique broker configuration file to experiment with security and message storage options.  We won't need these options for this project, but see this [MQTT RESOURCE GUIDE](https://mosquitto.org/documentation/) for more information if you're interested._
 
 ## Step 3 | Raspberry Pi as Wifi Hotspot
 
-In order to communicate with our sensors we need the Raspberry Pi to become a Wifi Hotspot.  Once the Pi is creating it's own wireless network, we can then program the sensors to connect to this network and share data via MQTT.
+In order to communicate with our sensors we need the Raspberry Pi to become a Wifi Hotspot (Access Point).  Once the Pi is creating it's own wireless network, we can then program the sensors to connect to the MQTT broker on this network, sharing data with MQTT just like we did between the terminal windows.
+
+Lucky for us, this [FLAWLESS RASPBERRY PI DOCUMENTATION](https://www.raspberrypi.org/documentation/configuration/wireless/access-point.md) holds our hand and walks us through the process.
+
+When you finish this step, grab your phone or laptop and see if you can connect to the wireless network you just created.  If it works, hop on over to Step 4!
+
+**NOTE:**  _Understand that when you complete this and restart your Pi, you will no longer be able to connect to the internet with your Pi without going back to the original settings.  Your Pi is now sending out it's own wireless network signal.  It is NOT connected to the greater World Wide Web, only creating a small local network where other devices can connect to it.  To return to regular internet connectivity with your Pi, undo the changes you made to the files, stop the Hostapd service, and restart your network.  These commands will be helpful:_
+
+`sudo service hostapd stop`
+
+`sudo service networking restart`
+
+## STEP 4 | Build and Test Water Level Monitoring System
 
