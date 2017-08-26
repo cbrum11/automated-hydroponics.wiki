@@ -11,14 +11,11 @@ The below diagram should help you understand the main Components of the CO2 Syst
 ## System Architecture Overview
 The CO2 control sub-system consists of A Wemos micro-controller which reads values from a K30 CO2 sensor.  In order to make sure an accurate reading is taken, the Wemos records 3 sequential readings from the sensor and compares their differences.  If all 3 reading differences are within a certain threshold, it is assumed the reading is accurate.  This guards against the system responding to an inaccurate sensor reading.  It also protects the system from acting during a CO2 event (such as when CO2 is released and the concentration is climbing rapidly).
 
-Once an accurate reading is found, the CO2 is considered either LOW, HIGH, or IN RANGE.  The value of the reading along with the corresponding text is sent via MQTT to the Raspberry Pi and displayed on the monitor.  
+Once an accurate reading is found, the CO2 is considered either **LOW, HIGH,** or **IN RANGE**.  The value of the reading along with the corresponding text is sent via MQTT to the Raspberry Pi and displayed on the monitor.  
 
-* A LOW reading triggers the Wemos to activate the solenoid, thus releasing CO2 for a predetermined amount of time. 
-* A HIGH reading triggers the Wemos to activate the CO2 Buzzer
-* An IN RANGE reading triggers the Wemos to simply take 3 more CO2 readings and keep measuring
+* A **LOW** reading triggers the Wemos to activate the solenoid, thus releasing CO2 for a predetermined amount of time. 
+* A **HIGH** reading triggers the Wemos to activate the CO2 Buzzer
+* An **IN RANGE** reading triggers the Wemos to simply take 3 more CO2 readings and keep measuring
 
-**WORK IN PROGRESS**
-
-## How to Build CO2 Subsystem
 
 
