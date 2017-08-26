@@ -143,7 +143,7 @@ Now in a new terminal window type the command:
 
 `mosquitto_sub -h YOUR_NETWORK_IP -t "sensor/waterlevel/status"`
 
-Now, if you've done everything correct, _**this is the moment of the truth**_.  You should be able to open and close the broken finger switches on your water level device and see that data transmitted wirelessly to your Raspberry Pi terminal window.  Depending on which switch you're operating, you should see "**LOW**", "**MEDIUM**", or "**HIGH -- OVERFLOWING!!!**".  
+If you've done everything correct, _**this is the moment of the truth**_.  You should be able to open and close the broken finger switches on your water level device and see that data transmitted wirelessly to your Raspberry Pi terminal window.  Depending on which switch you're operating, you should see "**LOW**", "**MEDIUM**", or "**HIGH -- OVERFLOWING!!!**".  
 
 You can also subscribe to a "sensor/waterlevel/value" topic.  This topic is meant to report the amount of gallons remaining in the tank.  Obviously, this will be specific to your system.  If you'd like to use this feature, you will need to do the math based on how big your tank is and where you placed your switches.
 
