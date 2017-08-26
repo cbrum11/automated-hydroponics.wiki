@@ -145,8 +145,8 @@ Now in a new terminal window type the command:
 
 If you've done everything correct, _**this is the moment of the truth**_.  You should be able to open and close the broken finger switches on your water level device and see that data transmitted wirelessly to your Raspberry Pi terminal window.  Depending on which switch you're operating, you should see "**LOW**", "**MEDIUM**", or "**HIGH -- OVERFLOWING!!!**".  
 
-You can also subscribe to a "sensor/waterlevel/value" topic.  This topic is meant to report the amount of gallons remaining in the tank.  Obviously, this will be specific to your system.  If you'd like to use this feature, you will need to do the math based on how big your tank is and where you placed your switches.
+You can also subscribe to a "sensor/waterlevel/value" topic.  This topic is meant to report the amount of gallons remaining in the tank.  Obviously, this will be specific to your system.  If you'd like to use this feature, you will need to do the math based on how big your tank is and edit the code accordingly.
 
-If you made it this far, pat yourself on the back.  But let's be honest, the terminal window is a pretty lame place to visualize data.  We need a cool graphics interface and the ability to do fun things with that data.  That's where Step 5 comes in!
+If you made it this far, pat yourself on the back.  Let's be honest though, the terminal window is a pretty lame place to visualize data.  We need a cool graphics interface and the ability to do fun things with that data.  That's where Step 5 comes in!
 
 ## Step 5 | Use Node-Red to Build Visual Gauges
