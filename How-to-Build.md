@@ -111,3 +111,7 @@ When you finish this step, grab your phone or laptop and see if you can connect 
 
 ## STEP 4 | Build and Test Water Level Monitoring System
 
+How you build your physical water level device is up to you.  Most hydroponic systems have a sump tank, so the below design works well.  The entire pipe (with sensors attached) is placed inside the sump tank.  The "broken finger switches" below the water level remain closed because they float.  When the water level falls, the switch drops and opens the circuit. The switches used can be ordered [HERE](https://www.amazon.com/Aiskaer-mounted-Aquarium-Horizontal-Sensor-Black/dp/B01J3WGAYU/ref=sr_1_1?ie=UTF8&qid=1503728223&sr=8-1-spons&keywords=water+level+switch&psc=1).
+
+![Water Level Diagram](https://github.com/cbrum11/automated-hydroponics/blob/master/IMG/Water%20Level%20Diagram.PNG?raw=true)
+
