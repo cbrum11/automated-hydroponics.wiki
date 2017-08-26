@@ -2,7 +2,7 @@
 
 1. [Get your Raspberry Pi up and running](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-1--getting-the-raspberry-pi-up-and-running)
 2. [Create and test an MQTT server on the Raspberry Pi (Mosquitto)](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-2--creating-and-testing-an-mqtt-server)
-3. [Get the Raspberry Pi to act as a Wifi Hotspot](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build/_edit#step-3--raspberry-pi-as-wifi-hotspot)
+3. [Get the Raspberry Pi to act as a Wifi Hotspot](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-3--raspberry-pi-as-wifi-hotspot)
 4. Build and test Water level Monitoring system
 5. Use Node-Red to build visual gauges
 6. Build and test CO2 system
