@@ -115,3 +115,15 @@ How you build your physical water level device is up to you.  Most hydroponic sy
 
 ![Water Level Diagram](https://github.com/cbrum11/automated-hydroponics/blob/master/IMG/Water%20Level%20Diagram.PNG?raw=true)
 
+I'll assume, at this point, you've created a three switch water level device that is compatible with your hydroponic system.  Now it's time to get acquainted with your lovely [WEMOS](https://wiki.wemos.cc/products:d1:d1_mini_pro).  We haven't spoken much about the Wemos, but it might be the coolest part of the project.  It's simply a repackaged ESP8266 wireless module.  The ESP8266 is an incredible wifi capable module on its own, the only problem is that uploading code to an ESP8266 is often a nightmare.  The Wemos takes care this issue by including an easy way to interface with a computer.  Trust me on this one, don't get an ESP8266, spend the extra $1 and buy a Wemos.
+
+Now, before we start diving into the schematic and wiring all your switches, we want to upload our water level control code to the Wemos.  We do this before we create the circuit because it's possible to run into issues flashing the Wemos if certain pins are grounded.  Once again, just trust me on this, it'll save you a few hours of troubleshooting when your Wemos locks up (never happened to me, swears).
+
+First [download the Arduino IDE](https://www.arduino.cc/en/Main/Software).  If you don't know what Arduino is or why it's the greatest thing since sliced bread, read [THIS](https://www.arduino.cc/en/Guide/Introduction) and get acquainted.  The code provided in this GitHub is not just dependent on the Arduino language, but also all the wonderful Wemos specific libraries that were written for it.  Thus we need to make the Wemos/ESP8266 communicate using the Arduino IDE.  To do that, [complete these instructions](.
+
+
+
+
+You will also need a [BUZZER](https://www.adafruit.com/product/1536?gclid=EAIaIQobChMIxf60vc711QIVBbjACh1FBAVhEAQYASABEgJP8fD_BwE) to function as an audible alarm and a [TRI-COLOR LED](https://www.adafruit.com/product/159?gclid=EAIaIQobChMIuOiEzc_11QIVQhppCh1ctgpCEAQYASABEgJ99PD_BwE) to function as a visual alarm.  The below schematic should assist you in wiring everything up.  If you are new to electronics or have trouble understanding schematics, feel free to contact me through creating an [ISSUE](https://github.com/cbrum11/automated-hydroponics/issues).
+
+![Water Level Schematic](https://raw.githubusercontent.com/cbrum11/automated-hydroponics/4c0c1e45371607655dce4b3190230d195d0a4e2d/IMG/Schematics/Water%20Level%20Monitoring%20Sch.png)
