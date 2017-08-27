@@ -17,5 +17,5 @@ Once an accurate reading is found, the CO2 is considered either **LOW, HIGH,** o
 * A **HIGH** reading triggers the Wemos to activate the CO2 Buzzer
 * An **IN RANGE** reading triggers the Wemos to simply take 3 more CO2 readings and keep measuring
 
-
+![CO2 Schematic](https://github.com/cbrum11/automated-hydroponics/blob/master/IMG/Schematics/CO2%20Subsystem%20Sch.png?raw=true)
 
