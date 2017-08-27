@@ -150,3 +150,13 @@ You can also subscribe to a "sensor/waterlevel/value" topic.  This topic is mean
 If you made it this far, pat yourself on the back.  Let's be honest though, the terminal window is a pretty lame place to visualize data.  We need a cool graphics interface and the ability to do fun things with that data.  That's where Step 5 comes in!
 
 ## Step 5 | Use Node-Red to Build Visual Gauges
+
+## Step 6 | Build and Test CO2 System
+
+![CO2 Schematic](https://github.com/cbrum11/automated-hydroponics/blob/master/IMG/Schematics/CO2%20Subsystem%20Sch.png?raw=true)
+
+## Step 7 | Use Node-Red to Built More Visual Gauges
+
+## Step 8 | Build and Test EC/PH System
+
+## Step 9 | Use Node-Red to Built More Visual Gauges
