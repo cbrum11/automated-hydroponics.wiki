@@ -4,7 +4,7 @@ CO2 is a dangerous gas.  It is odorless, invisible, and displaces oxygen.  This 
 # CO2 Subsystem Description
 The CO2 system is used to dose plants with CO2 should concentrations fall below desired levels.  For reference, an average estimate of natural CO2 levels is 400 parts per million [ppm].  This subsystem is likely overkill for most growers since it takes quite a few plants (in an enclosed space) to drop CO2 levels enough to slow plant growth.  With that said, CO2 can be used to speed up plant growth or to supplement low light levels in some cases.
 
-The below diagram should help you understand the main Components of the CO2 System and give you a good idea of how you'd like to attack your personalized project.
+The below diagram should help you understand the main components of the CO2 System and give you a good idea of how you'd like to attack your personalized project.
 
 ![CO2 Flow Diagram](https://github.com/cbrum11/automated-hydroponics/blob/master/IMG/CO2_Diagram.PNG?raw=true)
 
