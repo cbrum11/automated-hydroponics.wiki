@@ -4,11 +4,11 @@
 2. [Create and test an MQTT server on the Raspberry Pi (Mosquitto)](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-2--creating-and-testing-an-mqtt-server)
 3. [Get the Raspberry Pi to act as a Wifi Hotspot](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-3--raspberry-pi-as-wifi-hotspot)
 4. [Build and test Water level Monitoring system](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-4--build-and-test-water-level-monitoring-system)
-5. Use Node-Red to build visual gauges
-6. Build and test CO2 system
-7. Use Node-Red to add more visual gauges
-8. Build and test EC/PH system
-9. Use Node-Red to add more visual gauges
+5. [Use Node-Red to build visual gauges](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-5--use-node-red-to-build-visual-gauges)
+6. [Build and test CO2 system](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-6--build-and-test-co2-system)
+7. [Use Node-Red to add more visual gauges](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-7--use-node-red-to-built-more-visual-gauges)
+8. [Build and test EC/PH system](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-8--build-and-test-ecph-system)
+9. [Use Node-Red to add more visual gauges](https://github.com/cbrum11/automated-hydroponics/wiki/How-to-Build#step-9--use-node-red-to-built-more-visual-gauges)
 
 # Don't Worry, You Got This...
 
@@ -151,12 +151,22 @@ If you made it this far, pat yourself on the back.  Let's be honest though, the 
 
 ## Step 5 | Use Node-Red to Build Visual Gauges
 
+# -WORK IN PROGRESS-
+
 ## Step 6 | Build and Test CO2 System
+
+# -WORK IN PROGRESS-
 
 ![CO2 Schematic](https://github.com/cbrum11/automated-hydroponics/blob/master/IMG/Schematics/CO2%20Subsystem%20Sch.png?raw=true)
 
 ## Step 7 | Use Node-Red to Built More Visual Gauges
 
+# -WORK IN PROGRESS-
+
 ## Step 8 | Build and Test EC/PH System
 
+# -WORK IN PROGRESS-
+
 ## Step 9 | Use Node-Red to Built More Visual Gauges
+
+# -WORK IN PROGRESS-
